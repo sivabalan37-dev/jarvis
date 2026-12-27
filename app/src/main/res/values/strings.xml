@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jarvis Next Assistant</string>
+    <string name="accessibility_service_name">Jarvis Gemini helper</string>
+    <string name="accessibility_service_description">When enabled, Jarvis watches the supported Gemini app screen for changes and places the word next in its message field. It never presses Send.</string>
+</resources>
