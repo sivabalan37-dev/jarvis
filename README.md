@@ -1,6 +1,14 @@
-# Jarvis Next Assistant (Android)
+# Jarvis ChatGPT Helper (Android)
 
-An experimental Android 8+ helper that can place the literal text `next` into a supported Gemini screen's editable message field after the visible screen has been quiet for a short delay. It **does not press Send**.
+An experimental Android 8+ accessibility helper that watches the **ChatGPT Android app only** and attempts to place the literal text `next` into its editable message field after an accessibility-visible screen change. It **does not press Send**.
+
+## Current behavior
+
+- Target package: `com.openai.chatgpt` (ChatGPT for Android).
+- Gemini and other apps are ignored by the accessibility event handler.
+- Waits 2.2 seconds after a detected screen-content change, then attempts to insert `next`.
+- Leaves a non-empty prompt field untouched.
+- The screen-change heuristic does not reliably prove that ChatGPT has finished generating a response.
 
 ## Build
 
@@ -15,19 +23,23 @@ Build settings:
 
 ## Setup on the phone
 
-1. Install the debug APK from the Actions artifact.
-2. Open Jarvis and choose **Open Accessibility Settings**.
-3. Enable **Jarvis Gemini helper** in Android Accessibility settings.
-4. Open Gemini. When the screen changes, Jarvis waits briefly and attempts to put `next` in the editable message field.
-5. Check the text before sending it yourself.
+1. Download the `jarvis-debug-apk` artifact from a successful Actions run.
+2. Install the APK on the Android phone.
+3. Open Jarvis and choose **Open Accessibility Settings**.
+4. Enable **Jarvis ChatGPT helper** in Android Accessibility settings.
+5. Open the official ChatGPT Android app. Review any inserted text and send it manually if desired.
 
-## Important limitations
+## Gemini API key
 
-- This is an early implementation. Gemini's app package names and accessibility view structure can change, so detection and text insertion are **not yet verified** against a real Gemini session.
-- A screen change is only a heuristic for a finished response. It can trigger at the wrong time; always review the inserted text.
-- Android 8 device manufacturers may stop background accessibility services. 24/7 operation cannot be guaranteed.
-- Accessibility permission lets the service inspect on-screen content in the configured apps. Enable it only if you understand this access.
-- Microphone/voice typing and Gemini API integration are not included. Do not put API keys in this repository.
-- No release APK, signing key, or device test is included. The workflow creates a debug APK only.
+The Gemini API key is **not used by this current build**. It is not needed for the simple ChatGPT screen-watching and `next` text-insertion behavior. Do not commit an API key to this public repository. If a separate Gemini-powered Jarvis reasoning feature is added later, store the key securely outside source control.
 
-Contributions and device testing are needed before treating this as production-ready.
+## Limitations and privacy
+
+- This is an experimental implementation. ChatGPT's package name or accessibility UI may change; verify behavior on the actual phone.
+- A screen change is only a heuristic. It may trigger before a response is complete or for another UI change.
+- Android 8 device manufacturers may stop background services. Continuous 24/7 operation cannot be guaranteed.
+- Accessibility permission can expose on-screen content to the service. Enable it only if you understand this access.
+- Microphone/voice typing, Gemini API integration, and a release-signed APK are not included.
+- The CI workflow builds a debug APK; successful compilation does not prove correct operation on a physical device.
+
+Do not use this as unattended automation. Check the screen and review the inserted text yourself.
