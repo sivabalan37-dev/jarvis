@@ -1,7 +1,7 @@
-# Jarvis Android 8 source
+# Jarvis Android 8 project
 
-This repository contains the Android 8-compatible Jarvis source package.
+This repository is being prepared for the Android 8-compatible Jarvis source.
 
-Download the packaged source from `jarvis-android8-source.zip`.
+**Upload status:** The project ZIP and Android source files have not yet been uploaded to this repository. No APK has been built or device-tested from this repository.
 
-The ZIP is source code only; an APK build and device testing are not yet verified.
+The intended workflow is to detect a completed Gemini response through Android Accessibility and type `next` into the message field without sending it automatically. Android background restrictions mean continuous operation cannot be guaranteed.
