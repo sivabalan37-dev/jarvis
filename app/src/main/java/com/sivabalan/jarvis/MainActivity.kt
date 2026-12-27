@@ -1,14 +1,16 @@
 package com.sivabalan.jarvis
 
 import android.app.Activity
-import android.content.Intent
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.os.Bundle
-import android.provider.Settings
 import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 
 class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,27 +27,32 @@ class MainActivity : Activity() {
             textSize = 30f
             gravity = Gravity.CENTER
         }
+
         val info = TextView(this).apply {
-            text = "ChatGPT helper\\n\\nTurn on the Jarvis accessibility service below. When the ChatGPT screen changes, Jarvis waits briefly and tries to place the word \"next\" in the message field. It does not send the message.\\n\\nAccessibility access is powerful. Enable it only if you understand and accept that Jarvis can read on-screen content in ChatGPT."
+            text = "Manual ChatGPT helper\n\nTap the button to copy the word next. Then switch to ChatGPT and paste it yourself. Jarvis never opens ChatGPT, reads your screen, types for you, or sends a message."
             textSize = 16f
             setPadding(0, 24, 0, 24)
         }
-        val settingsButton = Button(this).apply {
-            text = "Open Accessibility Settings"
+
+        val copyButton = Button(this).apply {
+            text = "Copy NEXT"
             setOnClickListener {
-                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                clipboard.setPrimaryClip(ClipData.newPlainText("Jarvis next", "next"))
+                Toast.makeText(this@MainActivity, "Copied: next", Toast.LENGTH_SHORT).show()
             }
         }
-        val help = TextView(this).apply {
-            text = "After enabling Jarvis ChatGPT helper, return to ChatGPT. Keep Jarvis enabled only while you want this automation."
+
+        val privacy = TextView(this).apply {
+            text = "Privacy: This version requests no Accessibility permission and does not monitor other apps. Clipboard content is changed only when you tap Copy NEXT."
             textSize = 14f
-            setPadding(0, 18, 0, 0)
+            setPadding(0, 24, 0, 0)
         }
 
         layout.addView(title, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         layout.addView(info)
-        layout.addView(settingsButton)
-        layout.addView(help)
+        layout.addView(copyButton)
+        layout.addView(privacy)
         setContentView(layout)
     }
 }
