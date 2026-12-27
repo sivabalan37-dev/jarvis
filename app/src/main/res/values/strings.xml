@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Jarvis ChatGPT Helper</string>
-    <string name="accessibility_service_name">Jarvis ChatGPT helper</string>
-    <string name="accessibility_service_description">When enabled, Jarvis watches the ChatGPT app screen for accessibility changes and may place the word next in its message field. It never presses Send.</string>
+    <string name="app_name">Jarvis Manual Helper</string>
 </resources>
