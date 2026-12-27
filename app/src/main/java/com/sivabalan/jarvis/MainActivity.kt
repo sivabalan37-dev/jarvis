@@ -26,7 +26,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER
         }
         val info = TextView(this).apply {
-            text = "Gemini helper\n\nTurn on the Jarvis accessibility service below. When a supported Gemini screen changes and becomes quiet, Jarvis tries to place the word \"next\" in the message field. It does not send the message.\n\nAccessibility access is powerful. Enable it only if you understand and accept that Jarvis can read on-screen content in the supported app."
+            text = "ChatGPT helper\\n\\nTurn on the Jarvis accessibility service below. When the ChatGPT screen changes, Jarvis waits briefly and tries to place the word \"next\" in the message field. It does not send the message.\\n\\nAccessibility access is powerful. Enable it only if you understand and accept that Jarvis can read on-screen content in ChatGPT."
             textSize = 16f
             setPadding(0, 24, 0, 24)
         }
@@ -37,7 +37,7 @@ class MainActivity : Activity() {
             }
         }
         val help = TextView(this).apply {
-            text = "After enabling Jarvis Gemini helper, return to Gemini. Keep Jarvis enabled only while you want this automation."
+            text = "After enabling Jarvis ChatGPT helper, return to ChatGPT. Keep Jarvis enabled only while you want this automation."
             textSize = 14f
             setPadding(0, 18, 0, 0)
         }
