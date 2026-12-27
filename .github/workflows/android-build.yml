@@ -2,7 +2,7 @@ name: Android debug build
 
 on:
   push:
-    branches: [main]
+    branches: [main, jarvis-safe-versions]
   workflow_dispatch:
 
 jobs:
@@ -20,16 +20,15 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Verify ChatGPT-only accessibility target
+      - name: Verify manual build has no accessibility service
         run: |
-          grep -q 'com.openai.chatgpt' app/src/main/res/xml/accessibility_service_config.xml
-          grep -q 'com.openai.chatgpt' app/src/main/java/com/sivabalan/jarvis/NextAssistantAccessibilityService.kt
-          ! grep -Eq 'com.google.android.apps.bard|com.google.android.googlequicksearchbox' app/src/main/res/xml/accessibility_service_config.xml app/src/main/java/com/sivabalan/jarvis/NextAssistantAccessibilityService.kt
+          ! grep -q 'NextAssistantAccessibilityService' app/src/main/AndroidManifest.xml
+          ! grep -q 'BIND_ACCESSIBILITY_SERVICE' app/src/main/AndroidManifest.xml
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: jarvis-debug-apk
+          name: jarvis-manual-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
