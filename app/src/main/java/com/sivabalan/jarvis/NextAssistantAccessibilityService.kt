@@ -17,6 +17,7 @@ class NextAssistantAccessibilityService : AccessibilityService() {
         val root = rootInActiveWindow ?: return@Runnable
         val field = findEditable(root) ?: return@Runnable
         val current = field.text?.toString()?.trim().orEmpty()
+        if (!field.isShowingHintText && current.isNotEmpty()) return@Runnable
         if (current.equals("next", ignoreCase = true)) {
             lastInsertedSignature = pendingSignature
             return@Runnable
