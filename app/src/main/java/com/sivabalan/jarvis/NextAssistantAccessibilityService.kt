@@ -34,8 +34,8 @@ class NextAssistantAccessibilityService : AccessibilityService() {
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (event == null) return
         val packageName = event.packageName?.toString() ?: return
-        if (packageName != "com.google.android.apps.bard" &&
-            packageName != "com.google.android.googlequicksearchbox") return
+        // ChatGPT for Android only. Do not inspect or act in Gemini or other apps.
+        if (packageName != "com.openai.chatgpt") return
 
         val root = rootInActiveWindow ?: return
         val signature = buildScreenSignature(root)
